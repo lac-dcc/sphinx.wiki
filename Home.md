@@ -1,1 +1,25 @@
-Welcome to the sphinx wiki!
+# Welcome to SPHINX
+
+**SPHINX** is a research project focused on transferring optimization predictors across MLIR dialects by representing programs as **ProGraML** graphs.
+
+## Technical Blog Series
+
+We are releasing a three-part series documenting the **core concepts** of the project, covering the translation from MLIR to ProGraML and its applications in machine learning-based optimization.
+
+| Chapter | Topic | Release Date |
+| :--- | :--- | :--- |
+| **[Chapter 1](Chapter-1-ProGraML)** | **Understanding ProGraML** | *Dec 5th, 2025* |
+| **[Chapter 2](Chapter-2-MLIRToProGraML)** | **From MLIR to ProGraML** | *TBA* |
+| **[Chapter 3](Chapter-3-Applications)** | **Applications: Liveness Analysis** | *TBA* |
+
+---
+
+## Resources
+
+### Project Links
+* **Repository:** [lac-dcc/sphinx](https://github.com/lac-dcc/sphinx)
+
+### Technologies & References
+* **[ProGraML](https://github.com/ChrisCummins/ProGraML):** Program Graphs for Machine Learning (Cummins et al.)
+* **[MLIR](https://mlir.llvm.org/):** Multi-Level Intermediate Representation
+* **[LLVM](https://llvm.org/):** The Compiler Infrastructure
