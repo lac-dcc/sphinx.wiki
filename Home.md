@@ -11,7 +11,7 @@ We are releasing a three-part series documenting the **core concepts** of the pr
 | :--- | :--- | :--- |
 | **[Chapter 1](Chapter-1.-Understanding-ProGraML)** | **Understanding ProGraML** | *Dec 5, 2025* |
 | **[Chapter 2](Chapter-2.-From-MLIR-To-ProGraML)** | **From MLIR to ProGraML** | *TBA* |
-| **[Chapter 3](Chapter-3.-Applications.-Liveness-Analysis)** | **Applications: Liveness Analysis** | *TBA* |
+| **[Chapter 3](Chapter-3.-Applications\:-Liveness-Analysis)** | **Applications: Liveness Analysis** | *TBA* |
 
 ## Resources
 
