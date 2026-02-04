@@ -6,7 +6,7 @@ Before a compiler can optimize a program, it must first *understand* it. Human e
 
 Standard Machine Learning approaches often treat code as a flat sequence of text, similar to [NLP](https://en.wikipedia.org/wiki/Natural_language_processing) (Natural Language Processing), or as a rigid tree, using [ASTs](https://en.wikipedia.org/wiki/Abstract_syntax_tree) (Abstract Syntax Trees). While useful, these representations tend to overemphasize stylistic choices (like variable naming) while failing to capture the underlying semantics and non-linear flows that define how a program actually executes.
 
-[**ProGraML**](https://proceedings.mlr.press/v139/cummins21a.html) (Program Graphs for Machine Learning) is a representation designed to bridge this gap. It treats a program not as raw text, but as a directed [multigraph](https://en.wikipedia.org/wiki/Multigraph) that explicitly encodes the same relational information used by compiler engineers.
+[**ProGraML**](https://proceedings.mlr.press/v139/cummins21a.html) (Program Graphs for Machine Learning) [2] is a representation designed to bridge this gap. It treats a program not as raw text, but as a directed [multigraph](https://en.wikipedia.org/wiki/Multigraph) that explicitly encodes the same relational information used by compiler engineers.
 
 ---
 
@@ -17,7 +17,7 @@ ProGraML is a graph-based representation of program semantics designed to be por
 Unlike standard IRs, which are designed for compiler *transformations*, ProGraML is specifically designed for machine *learning* (Figure 1).
 
 <p align="center">
-  <img src="images/CompilerAnalysisGraphBasedDeepLearning.png" alt="ProGraML Graph" width="70%">
+  <img src="images/Chapter1_CompilerAnalysisGraphBasedDeepLearning.png" alt="ProGraML Graph" width="70%">
   <br>
   <em>Figure 1: ProGraML sits alongside the compiler pipeline, extracting a graph from the IR to enable deep learning-based optimizations. (Source: Cummins et al., 2021)</em>
 </p>
@@ -51,8 +51,8 @@ In the example below (Figure 2.a), the C code (left) is lowered into a list of i
 
 <p align="center">
   <span style="display: inline-block; text-align: center;">
-    <img src="images/example1.png" width="49%">
-    <img src="images/example2.png" width="49%">
+    <img src="images/Chapter1_example1.png" width="49%">
+    <img src="images/Chapter1_example2.png" width="49%">
   </span>
 
   <span style="display: block; width: 100%; text-align: center;">
@@ -79,8 +79,8 @@ These **Data Flow** edges are also augmented with position attributes. This tell
 
 <p align="center">
   <span style="display: inline-block; text-align: center;">
-    <img src="images/example3.png" width="49%">
-    <img src="images/example4.png" width="49%">
+    <img src="images/Chapter1_example3.png" width="49%">
+    <img src="images/Chapter1_example4.png" width="49%">
   </span>
 
   <span style="display: block; width: 100%; text-align: center;">
@@ -108,7 +108,7 @@ Ideally, this translation preserves semantic meaning. Just as [Word2Vec](https:/
 
 ### Embeddings in ProGraML
 
-In the specific context of ProGraML, we calculate an **initial state vector** $h_v^0$ for every node $v$ in the graph. This transforms the graph from a collection of labeled nodes into a matrix of numbers that the model can ingest.
+There are many different ways to map a program onto a vector space [1]. In the specific context of ProGraML, we calculate an **initial state vector** $h_v^0$ for every node $v$ in the graph. This transforms the graph from a collection of labeled nodes into a matrix of numbers that the model can ingest.
 
 This is achieved via a **Vocabulary Lookup**. We maintain a fixed-size vocabulary of all known instruction opcodes (e.g., `store`, `br`) and data types (e.g., `i32`, `float`) derived from the training data.
 
@@ -164,7 +164,7 @@ This represents the connections. In ProGraML, we actually use an **Edge List** w
 By combining $X$ and $A$, we have successfully translated a symbolic C program into a format that a [GNN](https://en.wikipedia.org/wiki/Graph_neural_network) (Graph Neural Network) can process. This entire transformation pipeline, from source code to vector space, is illustrated in Figure 4. The GNN will then perform [**Message Passing**](https://en.wikipedia.org/wiki/Graph_neural_network#Message_passing_layers), shuffling these vector values along the edges of the Adjacency matrix, to learn how information flows through the program.
 
 <p align="center">
-  <img src="images/theTransformPipeline.png" alt="ProGraML Graph" width="70%">
+  <img src="images/Chapter1_theTransformPipeline.png" alt="ProGraML Graph" width="70%">
   <br>
   <em>Figure 4: The complete transformation pipeline. Source code is lowered to LLVM IR and constructed into a ProGraML graph. In this state, every individual node (instructions and data) possesses its own learned embedding vector. The final point in the 'Embedding View' represents the aggregation of these vectors, effectively treating the entire graph as a composition of its parts. Note: The embedding space is depicted here in 3 dimensions for visualization purposes; actual production embeddings are typically much denser (e.g., 64 or 128 dimensions).</em>
 </p>
@@ -175,4 +175,9 @@ In the next chapter, we turn to MLIR and show how SPHINX translates compiler dia
 
 ## References
 
-Cummins, C., Fisches, Z.V., Ben-Nun, T., Hoefler, T., O’Boyle, M.F.P. &amp; Leather, H.. (2021). ProGraML: A Graph-based Program Representation for Data Flow Analysis and Compiler Optimizations. <i>Proceedings of the 38th International Conference on Machine Learning</i>, in <i>Proceedings of Machine Learning Research</i> 139:2244-2253 Available from [link](https://proceedings.mlr.press/v139/cummins21a.html).
+[1] Anderson Faustino da Silva, Edson Borin, Fernando Magno Quintão
+Pereira, Nilton Luiz Queiroz Junior and Otávio Oliveira Napoli.
+Program Representations for Predictive Compilation: State of Affairs
+in the Early 20's. Journal of Computer Languages, 2022. Available from [link](https://homepages.dcc.ufmg.br/~fernando/publications/papers/FaustinoJCL22.pdf)
+
+[2] Cummins, C., Fisches, Z.V., Ben-Nun, T., Hoefler, T., O’Boyle, M.F.P. &amp; Leather, H.. (2021). ProGraML: A Graph-based Program Representation for Data Flow Analysis and Compiler Optimizations. <i>Proceedings of the 38th International Conference on Machine Learning</i>, in <i>Proceedings of Machine Learning Research</i> 139:2244-2253. Available from [link](https://proceedings.mlr.press/v139/cummins21a.html).
