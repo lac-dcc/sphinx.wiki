@@ -1,9 +1,5 @@
 # From MLIR to ProGraML
 
-**Status:** *Draft / Under Review*
-
----
-
 ## Introduction: Why MLIR?
 
 In [Chapter 1](Chapter-1), we established that **ProGraML** [1] is a powerful graph representation for learning over code. However, a representation is only as good as the information you feed into it.
