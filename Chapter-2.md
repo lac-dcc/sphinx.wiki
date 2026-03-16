@@ -2,7 +2,7 @@
 
 ## Introduction: Why MLIR?
 
-In [Chapter 1](Chapter-1), we established that **ProGraML** [1] is a powerful graph representation for learning over code. However, a representation is only as good as the information you feed into it.
+In [Chapter 1: Understanding ProGraML](Chapter-1), we established that **ProGraML** [1] is a powerful graph representation for learning over code. However, a representation is only as good as the information you feed into it.
 
 The original ProGraML implementation targets **[LLVM-IR](https://llvm.org/docs/LangRef.html)**. While LLVM is the industry standard for code generation, it was designed for *execution*, not *learning*. To generate efficient machine code, LLVM aggressively **"lowers"** high-level concepts into low-level instructions, a design choice that is ideal for code generation but suboptimal for learning-based analysis.
 

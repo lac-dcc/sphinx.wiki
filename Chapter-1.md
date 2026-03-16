@@ -178,6 +178,6 @@ In the next chapter, we turn to MLIR and show how SPHINX translates compiler dia
 [1] Anderson Faustino da Silva, Edson Borin, Fernando Magno Quintão
 Pereira, Nilton Luiz Queiroz Junior and Otávio Oliveira Napoli.
 Program Representations for Predictive Compilation: State of Affairs
-in the Early 20's. Journal of Computer Languages, 2022. Available from [link](https://homepages.dcc.ufmg.br/~fernando/publications/papers/FaustinoJCL22.pdf)
+in the Early 20's. Journal of Computer Languages, 2022. Available from [link](https://homepages.dcc.ufmg.br/~fernando/publications/papers/FaustinoJCL22.pdf).
 
 [2] Cummins, C., Fisches, Z.V., Ben-Nun, T., Hoefler, T., O’Boyle, M.F.P. &amp; Leather, H.. (2021). ProGraML: A Graph-based Program Representation for Data Flow Analysis and Compiler Optimizations. <i>Proceedings of the 38th International Conference on Machine Learning</i>, in <i>Proceedings of Machine Learning Research</i> 139:2244-2253. Available from [link](https://proceedings.mlr.press/v139/cummins21a.html).
